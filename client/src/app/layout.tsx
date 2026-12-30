@@ -7,10 +7,12 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { PageViewTracker } from "@/components/page-view-tracker";
+import { getMe } from "@/lib/server-api";
 
 const SITE_URL = "https://codingwithbashir.is-a.dev";
 const DESCRIPTION =
-  "Bashir is a full-stack developer and AI engineer in Kigali, Rwanda. Web apps, mobile apps, AI solutions and free courses.";
+  "Bashir is a full-stack developer and AI engineer in Kigali, Rwanda. Web apps, AI products, free courses and certificates.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -48,7 +50,8 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const user = await getMe();
   return (
     <html lang="en" suppressHydrationWarning className="h-full">
       <body className="flex min-h-full flex-col bg-bg text-fg antialiased">
@@ -59,11 +62,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <ThemeProvider>
-          <SiteHeader />
+          <SiteHeader user={user} />
           <main id="main" className="flex-1">
             {children}
           </main>
           <SiteFooter />
+          <PageViewTracker />
         </ThemeProvider>
       </body>
     </html>

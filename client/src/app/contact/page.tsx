@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, MessageCircle } from "lucide-react";
-import { api } from "@/lib/api";
+import { api } from "@/lib/server-api";
 import { ContactForm } from "@/components/contact-form";
 
 export const metadata: Metadata = {

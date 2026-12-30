@@ -1,30 +1,21 @@
-// Shared shapes, mirrored from server/src/data/content.ts.
-// Kept as plain types so the client bundle never imports server code.
+// Shared shapes, mirrored from the server. Plain types only, so no server code reaches the client bundle.
+
+export type ProjectCategory = "web" | "mobile" | "ai" | "saas" | "desktop" | "school";
 
 export type Project = {
   slug: string;
   title: string;
   summary: string;
-  category: "web" | "mobile" | "ai" | "saas" | "school";
+  category: ProjectCategory;
   year: number;
   role: string;
   stack: string[];
   featured: boolean;
+  published: boolean;
   liveUrl?: string;
   repoUrl?: string;
   caseStudy: { problem: string; approach: string[]; outcome: string[] };
   accent: "lime" | "sky" | "amber" | "rose";
-};
-
-export type Course = {
-  slug: string;
-  title: string;
-  summary: string;
-  level: "Beginner" | "Intermediate" | "Advanced";
-  lessons: number;
-  durationHours: number;
-  track: string;
-  free: true;
 };
 
 export type Certificate = {
@@ -43,11 +34,14 @@ export type Service = {
   points: string[];
 };
 
-export const CATEGORY_LABELS: Record<Project["category"] | "all", string> = {
+export const CATEGORY_LABELS: Record<ProjectCategory | "all", string> = {
   all: "All",
   web: "Web",
   mobile: "Mobile",
   ai: "AI / ML",
   saas: "SaaS",
-  school: "School",
+  desktop: "Desktop",
+  school: "Learning",
 };
+
+export const CATEGORY_ORDER: (ProjectCategory | "all")[] = ["all", "ai", "web", "saas", "mobile", "desktop", "school"];

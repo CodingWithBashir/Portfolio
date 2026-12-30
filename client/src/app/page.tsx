@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Code2, Mail, MapPin, Sparkles } from "lucide-react";
-import { api } from "@/lib/api";
+import { api } from "@/lib/server-api";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { LocalClock } from "@/components/local-clock";
@@ -141,11 +141,13 @@ export default async function HomePage() {
         </SectionHeading>
         <ul className="grid gap-4 md:grid-cols-3">
           {courses.map((c) => (
-            <li key={c.slug} className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-6">
+            <li key={c.slug} className="relative flex flex-col gap-3 rounded-3xl border border-line bg-surface p-6 transition-colors hover:border-accent/60">
               <p className="font-mono text-xs text-accent">{c.track} · {c.level}</p>
-              <h3 className="text-xl font-semibold">{c.title}</h3>
+              <h3 className="text-xl font-semibold">
+                <Link href={`/courses/${c.slug}`} className="after:absolute after:inset-0 after:content-[&apos;&apos;]">{c.title}</Link>
+              </h3>
               <p className="text-sm text-muted">{c.summary}</p>
-              <p className="mt-auto pt-2 font-mono text-xs text-muted">{c.lessons} lessons · {c.durationHours}h · Free</p>
+              <p className="mt-auto pt-2 font-mono text-xs text-muted">{c.lessonCount} lessons · {c.totalMinutes} min · Free</p>
             </li>
           ))}
         </ul>

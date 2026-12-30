@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { api } from "@/lib/api";
+import { api } from "@/lib/server-api";
 import { CATEGORY_LABELS } from "@/lib/types";
 
 type Props = { params: Promise<{ slug: string }> };
 
 async function load(slug: string) {
   try {
-    return (await api.project(slug)).project;
+    const r = await api.project(slug);
+    return r.data?.project ?? null;
   } catch {
     return null;
   }

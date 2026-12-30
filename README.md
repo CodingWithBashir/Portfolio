@@ -1,24 +1,27 @@
 # CodingWithBashir
 
-Personal portfolio for Bashir: full-stack developer and AI engineer, based in Kigali, Rwanda.
+Personal site for Bashir, full-stack developer and AI engineer, based in Kigali, Rwanda.
 Live target: **https://codingwithbashir.is-a.dev**
+
+See [FEATURES.md](FEATURES.md) for the full list of learner and admin features.
 
 ## Stack
 
-| Layer    | Tools                                                                 |
-| -------- | --------------------------------------------------------------------- |
-| Client   | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, next-themes, lucide-react, Fontsource (self-hosted fonts) |
-| Server   | Node.js 22, Express 5, TypeScript, Zod (validation), Helmet, express-rate-limit, CORS |
+| Layer  | Tools |
+| ------ | ----- |
+| Client | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, next-themes, lucide-react, Fontsource (self-hosted fonts) |
+| Server | Node.js 22, Express 5, TypeScript, Zod validation, Helmet, express-rate-limit, multer (uploads), cookie-parser |
+| Data   | JSON file database at `server/data/db.json` (atomic writes), files in `server/uploads/` |
 
 ## Structure
 
 ```
-client/   Next.js app (UI, pages, styling). Talks to the API only through /api/*.
-server/   Express API (content data, contact endpoint, security middleware).
+client/   Next.js app: pages, styling, admin screens. Calls the API only through /api/*.
+server/   Express API: auth, courses, uploads, admin, contact, newsletter.
 ```
 
-- `server/src/data/content.ts` is the **single source of truth** for projects, courses, certificates, services and stats. Edit it to update the site.
-- `client/next.config.ts` forwards `/api/*` to the Express server, so the browser never needs to know the API address.
+- `server/src/data/content.ts` holds the seed data (profile, services, first projects and courses). It is only copied into the database on first start. After that, manage content in the admin panel.
+- `client/next.config.ts` forwards `/api/*` to the Express server, so the browser never needs the API address.
 
 ## Run locally
 
@@ -28,17 +31,16 @@ Two terminals:
 # 1. API (port 4000)
 cd server
 npm install
-cp .env.example .env   # optional
+cp .env.example .env     # then set ADMIN_PASSWORD to a long password
 npm run dev
 
 # 2. Website (port 3000)
 cd client
 npm install
-cp .env.example .env.local   # optional, points Next at the API
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. Sign in with the admin email and password, then go to **Admin** in the header.
 
 ## Checks
 
@@ -49,20 +51,13 @@ cd client && npx tsc --noEmit && npm run lint && npm run build
 
 ## Before launch
 
-- Replace every item marked **Sample** in `server/src/data/content.ts` with real projects, case studies, courses and certificates. Do not publish invented metrics.
-- Confirm the contact email and social links in the same file.
-- Add a real CV PDF if you want a download button.
-- Set `CORS_ORIGINS` to your production site URL and `API_INTERNAL_URL` to the API's internal address.
-- Set `CONTACT_WEBHOOK_URL` to forward enquiries to email or a CRM. Messages are also appended to `server/data/messages.ndjson` (git-ignored).
-
-## Design principles
-
-- Dark-first with a fully designed light theme, both checked for WCAG 2.2 AA contrast.
-- Bento-style layout on desktop that stacks cleanly on phones.
-- One accent colour, a display face for headlines and a mono face for metadata.
-- Case studies follow problem → approach → outcome.
-- Keyboard-first: visible focus rings, skip link, labelled form fields, and reduced-motion support.
-- No heavy 3D or autoplay video, to keep it fast on mobile networks.
+- **Admin password.** Set a long, unique `ADMIN_PASSWORD` in the server environment. Do not reuse it anywhere else.
+- **Content.** Replace the sample certificates and stats in `server/src/data/content.ts`, and review the drafted case studies. Do not publish invented numbers.
+- **Hosting.** The API needs a host with persistent disk, because the database and uploads live on disk. Serverless hosts without a volume will lose data.
+- **HTTPS.** Run both services behind HTTPS. The session cookie is marked `Secure` in production.
+- **CORS.** Set `CORS_ORIGINS` to your production site URL.
+- **Contact webhook.** Optionally set `CONTACT_WEBHOOK_URL` to forward enquiries to email or a CRM.
+- **Backups.** Back up `server/data/db.json` and `server/uploads/` regularly.
 
 ## Licence
 

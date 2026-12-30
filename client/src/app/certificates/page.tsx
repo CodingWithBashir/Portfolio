@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, Award } from "lucide-react";
-import { api } from "@/lib/api";
+import { api } from "@/lib/server-api";
 import { SectionHeading } from "@/components/section-heading";
 
 export const metadata: Metadata = {
